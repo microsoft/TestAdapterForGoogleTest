@@ -8,6 +8,9 @@ pr:
     - refs/heads/dev15
     - dev/*
 name: $(date:yyyyMMdd)$(rev:.r)
+variables:
+  # Use the supported agent task runner even when the pool forces an older version.
+  AGENT_RESTRICT_EOL_NODE_VERSIONS: 'true'
 resources:
   repositories:
   - repository: MicroBuildTemplate
