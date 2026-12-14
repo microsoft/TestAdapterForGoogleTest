@@ -233,6 +233,12 @@ jobs:
       clean: true
       maximumCpuCount: true
       createLogFile: true
+  - task: PowerShell@2
+    displayName: Validate packaged VsPackage registration
+    inputs:
+      targetType: filePath
+      filePath: pipeline/ValidateVsixPkgdef.ps1
+      arguments: '-VsixPath "out\binaries\GoogleTestAdapter\$(BuildConfiguration)\Packaging.TAfGT\Packaging.TAfGT.vsix"'
   - task: CopyFiles@2
     displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)\drop'
     inputs:
